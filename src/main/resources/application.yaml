@@ -1,13 +1,13 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
     name: vision-pro-2-backend
   datasource:
-    url: jdbc:mysql://localhost:3306/clinic_db?sslMode=REQUIRED&serverTimezone=Asia/Kolkata
-    username: ${MYSQL_USER:root}
-    password: ${MYSQL_PASSWORD:Swapnil123@}
+    url: jdbc:mysql://${MYSQLHOST:localhost}:${MYSQLPORT:3306}/${MYSQLDATABASE:clinic_db}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    username: ${MYSQLUSER:root}
+    password: ${MYSQLPASSWORD:}
   jpa:
     hibernate:
       ddl-auto: update
@@ -19,7 +19,7 @@ spring:
 app:
   jwt:
     # Provide a 32+ character Base64/UTF-8 secret via environment variable
-    secret: ${JWT_SECRET:hcmT1YCA5Ql80uDxSnEeB0bAbYQtuKww8IIgU7CfMN4}
+    secret: ${JWT_SECRET}
     expiration-ms: 86400000 # 24 hours
   cors:
-    allowed-origins: http://localhost:3000
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
